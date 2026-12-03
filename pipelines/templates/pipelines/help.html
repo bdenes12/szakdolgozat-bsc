@@ -9,14 +9,14 @@
 <section class="help-section">
     <h2>1. ETL előtt - szabályok</h2>
     <p>
-        Az adatbázis oszlopok anonimizálása a
+        Az adatbázis oszlopok maszkolása a
         <a href="{% url 'admin:policies_columnpolicy_changelist' %}">Column policies</a>
         listában megadott szabályok szerint történik.
         A beépített maszkolási függvények az
         <a href="{% url 'admin:policies_anonfunction_changelist' %}">Anon functions</a>
         alatt előre definiáltak. A
         <a href="{% url 'admin:policies_maskingstrategy_changelist' %}">Masking strategies</a>
-        menüben létre tudunk hozni saját maszkolási stratégiát a kiválasztott maszkolási függvénnyel és, ha szükséges a megadott paraméterrel: <a href="{% url 'help_anon_functions' %}">Maszkoló függvények paraméterei</a>.
+        menüben létre tud hozni saját maszkolási stratégiát a kiválasztott maszkolási függvénnyel és, ha szükséges a megadott paraméterrel: <a href="{% url 'help_anon_functions' %}">Maszkoló függvények paraméterei</a>.
     </p>
     <ul>
         <li>Oszlop szabály: séma, tábla, oszlop, célkörnyezet (DEVELOPMENT vagy STAGING), adatvédelmi kategória és maszkolási stratégia.</li>
@@ -28,6 +28,7 @@
             </ul>
         </li>
         <li>Opcionális: K-anonimitás, statisztikai és értékátfedés-vizsgálat az oszlopon az alapértelmezett checkeken felül.</li>
+        <li>Értékátfedés, átlag, szórás, KS-próba és Shannon-entrópia csak DEVELOPMENT szabályon fut. A production oszlopot vetik össze a development másolattal. STAGING szabályon, SUPPORT és ANALYTICS szerepkörök esetén nem kerülnek kiértékelésre.</li>
         <li>K-anonimitás csak DEVELOPMENT környezeten vagy STAGING + ANALYTICS szerepkörön kapcsolható be. Az alapértelmezett <code>min_k</code> érték 5; egy táblán belül a bekapcsolt k-anonimitású oszlopokat a rendszer együtt teszi a <code>GROUP BY</code> záradékba.</li>
         <li>A <code>generalize_*</code> stratégia kizárólag STAGING környezeten és ANALYTICS szerepkörön engedélyezett.</li>
         <li>A beállított séma/tábla/oszlopnak léteznie kell a production adatbázisban, különben a form elutasítja a mentést.</li>
@@ -43,9 +44,9 @@
 <section class="help-section">
     <h2>2. Szerepkörök</h2>
     <ul>
-        <li>Support: operatív felhasználó, a staging <code>public</code> sémáját maszkolva látja.</li>
-        <li>Analytics: elemző, csak az <code>analytics</code> séma nézeteit olvashatja.</li>
-        <li>A k-anonimitás validáció az <code>STAGING_ANALYST_DSN</code> kapcsolaton (analyst) fut, nem a maszkolatlan staging admin felhasználón.</li>
+        <li>Support: operatív felhasználó, a staging <code>public</code> sémáját maszkolva látja. Erre a szerepre értékátfedés és statisztikai vizsgálat nem fut.</li>
+        <li>Analytics: elemző, csak az <code>analytics</code> séma nézeteit olvashatja. Itt a k-anonimitás fut, értékátfedés és statisztikai vizsgálat nem.</li>
+        <li>A k-anonimitás validáció a <code>STAGING_ANALYST_DSN</code> kapcsolaton (analyst) fut, nem a maszkolatlan staging admin felhasználón.</li>
     </ul>
 </section>
 
@@ -75,9 +76,9 @@
 
 </section>
 <section class="help-section">
-    <h2>5. Alertek</h2>
+    <h2>5. Riasztások</h2>
     <p>
-        A <a href="{% url 'alerts:alert-list' %}">Alertek</a> oldalon az összes nyitott riasztást láthatjuk.
+        A <a href="{% url 'alerts:alert-list' %}">Riasztások</a> oldalon az összes nyitott riasztást láthatjuk.
         A <strong>RESOLVE</strong> gomb megoldottra állítja a kiválasztott alertet, ezután kikerül a listából.
     </p>
 </section>

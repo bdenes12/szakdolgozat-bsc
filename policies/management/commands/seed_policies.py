@@ -209,7 +209,7 @@ SCENARIOS = {
     "analytics": [
         ("public", "patients", "gender", "DIRECT", None, qc(True, k_anon=5), "DEVELOPMENT", ""),
         ("public", "patients", "email", "DIRECT", "partial_email", qc(True), "DEVELOPMENT", ""),
-        ("public", "patients", "first_name", "DIRECT", "fake_first_name", qc(True), "DEVELOPMENT", ""),
+        ("public", "patients", "first_name", "DIRECT", "fake_first_name", qc(False), "DEVELOPMENT", ""),
         ("public", "patients", "birth_date", "QUASI", "date_noise_1y", qc(False, k_anon=5), "DEVELOPMENT", ""),
         (
             "public",
@@ -241,7 +241,7 @@ SCENARIOS = {
             "DEVELOPMENT",
             "",
         ),
-        ("public", "patients", "email", "DIRECT", "partial_email", qc(True), "STAGING", "SUPPORT"),
+        ("public", "patients", "email", "DIRECT", "partial_email", qc(False), "STAGING", "SUPPORT"),
         (
             "public",
             "patient_addresses",
@@ -271,6 +271,14 @@ SCENARIOS = {
         ("public", "diagnoses", "encounter_id", "TECHNICAL", None, qc(False), "STAGING", "ANALYTICS"),
         ("public", "diagnoses", "icd_code", "SENSITIVE", None, qc(False), "STAGING", "ANALYTICS"),
         ("public", "diagnoses", "severity", "SENSITIVE", None, qc(False), "STAGING", "ANALYTICS"),
+        ("public", "encounters", "dept_id", "TECHNICAL", None, qc(False), "STAGING", "ANALYTICS"),
+        ("public", "encounters", "encounter_type", "SENSITIVE", None, qc(False), "STAGING", "ANALYTICS"),
+        ("public", "departments", "dept_id", "TECHNICAL", None, qc(False), "STAGING", "ANALYTICS"),
+        ("public", "departments", "dept_name", "SENSITIVE", None, qc(False), "STAGING", "ANALYTICS"),
+        ("public", "patients", "first_name", "DIRECT", None, qc(False), "STAGING", "SUPPORT"),
+        ("public", "patients", "last_name", "DIRECT", None, qc(False), "STAGING", "SUPPORT"),
+
+        
     ],
 }
 

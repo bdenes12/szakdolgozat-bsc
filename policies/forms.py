@@ -42,7 +42,6 @@ class ColumnPolicyForm(forms.ModelForm):
     )
     k_anonymity_value = forms.IntegerField(
         required=False,
-        initial=5,
         validators=[MinValueValidator(2), MaxValueValidator(999)],
         label="K-paraméter (alapértelmezett 5)",
     )
@@ -84,8 +83,9 @@ class ColumnPolicyForm(forms.ModelForm):
         self.fields["min_ks_pvalue"].initial = ks.get("min_pvalue")
         self.fields["max_entropy_rel_error"].initial = entropy.get("max_rel_error")
 
-        self.fields["k_anonymity"].initial = k_anonymity.get("enabled")
-        self.fields["k_anonymity_value"].initial = k_anonymity.get("min_k")
+        k_enabled = k_anonymity.get("enabled")
+        self.fields["k_anonymity"].initial = k_enabled
+        self.fields["k_anonymity_value"].initial = k_anonymity.get("min_k") if k_enabled else None
 
     def clean(self):
         cleaned_data = super().clean()
@@ -151,6 +151,15 @@ class ColumnPolicyForm(forms.ModelForm):
                 "A k-anonimitás csak DEVELOPMENT környezeten, vagy STAGING környezeten ANALYTICS szerepkörrel engedélyezett!"
             )
 
+        statistical_enabled = mean_enabled or std_enabled or ks_enabled or entropy_enabled
+        if statistical_enabled and environment != ColumnPolicy.EnvironmentTypes.DEVELOPMENT:
+            raise forms.ValidationError(
+                "Átlag, szórás, KS-próba és Shannon-entrópia csak DEVELOPMENT szabályon engedélyezett!"
+            )
+        
+        if environment != ColumnPolicy.EnvironmentTypes.DEVELOPMENT:
+            cleaned_data["value_overlap"] = False
+        
         schema = cleaned_data.get("schema_name")
         table = cleaned_data.get("table_name")
         column = cleaned_data.get("column_name")
@@ -204,7 +213,7 @@ class ColumnPolicyForm(forms.ModelForm):
             },
             "k_anonymity": {
                 "enabled": self.cleaned_data.get("k_anonymity"),
-                "min_k": self.cleaned_data.get("k_anonymity_value") or 5,
+                "min_k": (self.cleaned_data.get("k_anonymity_value") or 5) if self.cleaned_data.get("k_anonymity") else None,
             },
         }
 

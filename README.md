@@ -68,7 +68,7 @@ A `python manage.py migrate` és a `python manage.py runserver 0.0.0.0:8000 --no
 - Riport
     - Egy adott validációs futás részletes nézete, az eredmények tábla szinten csoportosítva vannak, az adott táblához hozzá van rendelve a kockázati szintje is
 
-- Alertek:
+- Riasztások:
     - Itt láthatja a futások során létrejövő összes alert-et, a kiválasztott alert-et a RESOLVE gomb megnyomásával megoldottra tudja állítani, ennek hatására eltűnik a listából
 
 ## Tesztek
