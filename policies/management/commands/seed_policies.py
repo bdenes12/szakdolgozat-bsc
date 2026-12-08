@@ -293,7 +293,6 @@ class Command(BaseCommand):
                 defaults={
                     "description": "Közvetlen azonosító",
                     "maximum_overlap": 0,
-                    "is_active": True,
                 },
             )[0],
             "QUASI": DataCategory.objects.get_or_create(
@@ -301,7 +300,6 @@ class Command(BaseCommand):
                 defaults={
                     "description": "Kvázi azonosító",
                     "maximum_overlap": 10,
-                    "is_active": True,
                 },
             )[0],
             "SENSITIVE": DataCategory.objects.get_or_create(
@@ -309,7 +307,6 @@ class Command(BaseCommand):
                 defaults={
                     "description": "Érzékeny azonosító",
                     "maximum_overlap": 30,
-                    "is_active": True,
                 },
             )[0],
             "TECHNICAL": DataCategory.objects.get_or_create(
@@ -317,7 +314,6 @@ class Command(BaseCommand):
                 defaults={
                     "description": "Technikai azonosító",
                     "maximum_overlap": 100,
-                    "is_active": True,
                 },
             )[0],
         }

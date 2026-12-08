@@ -8,7 +8,6 @@ class DataCategory(models.Model):
     maximum_overlap = models.DecimalField(
         max_digits=5, decimal_places=2, validators=[MinValueValidator(0.00), MaxValueValidator(100.00)], verbose_name="Maximális átfedés (%)"
     )
-    is_active = models.BooleanField(default=True, verbose_name="Aktív")
 
     class Meta:
         verbose_name_plural = "Data categories"

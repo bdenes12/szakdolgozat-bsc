@@ -15,6 +15,7 @@ A rendszer alapja egy többlépcsős (production, staging, dev) ETL folyamat. A 
 1. `docker compose up -d --build`
 2. `docker compose exec web python manage.py createsuperuser`
 3. `docker compose exec web python manage.py seed_policies --scenario alap`
+Ez a lépés opcionális, az előre definiált maszkolási stratégiákat és oszlopszabályokat tölti be, hogy a program egyből kipróbálható legyen. Minden futáskor törli a meglévő oszlopszabályokat.
     A `--scenario` lehetséges értékei:
     | Szcenárió | Mit mutat be |
     |---|---|

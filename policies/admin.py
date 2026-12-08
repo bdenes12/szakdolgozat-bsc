@@ -14,10 +14,18 @@ class AnonFunctionAdmin(admin.ModelAdmin):
     def has_change_permission(self, request, obj=None):
         return False
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 
 @admin.register(DataCategory)
 class DataCategoryAdmin(admin.ModelAdmin):
     list_display = ["__str__", "maximum_overlap"]
+
+    def get_readonly_fields(self, request, obj=None):
+            if obj:
+                return ["name"]
+            return []
 
 
 @admin.register(MaskingStrategy)
