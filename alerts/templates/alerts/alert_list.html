@@ -29,7 +29,7 @@
                     <td class="cell-message">{{ alert.message }}</td>
                     <td class="cell-nowrap">
                         <form action="{% url 'alerts:alert-resolve' alert.id %}" method="POST">{% csrf_token %}
-                            <button class="button button--primary" name="resolve_alert" value="resolve_alert">RESOLVE</button>
+                            <button class="button button--primary" name="resolve_alert" value="resolve_alert">MEGOLDÁS</button>
                         </form>
                     </td>
                     <td class="cell-nowrap">
