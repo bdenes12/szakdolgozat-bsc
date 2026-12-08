@@ -75,7 +75,7 @@ SCENARIOS = {
             "DEVELOPMENT",
             "",
         ),
-        ("public", "patients", "email", "DIRECT", "partial_email", qc(True), "STAGING", "SUPPORT"),
+        ("public", "patients", "email", "DIRECT", "partial_email", qc(False), "STAGING", "SUPPORT"),
         (
             "public",
             "patient_addresses",
@@ -192,7 +192,7 @@ SCENARIOS = {
             "DEVELOPMENT",
             "",
         ),
-        ("public", "patients", "email", "DIRECT", "partial_email", qc(True), "STAGING", "SUPPORT"),
+        ("public", "patients", "email", "DIRECT", "partial_email", qc(False), "STAGING", "SUPPORT"),
         (
             "public",
             "patient_addresses",
@@ -203,7 +203,7 @@ SCENARIOS = {
             "DEVELOPMENT",
             "",
         ),
-        ("public", "patients", "first_name", "DIRECT", "fake_first_name", qc(True), "STAGING", "ANALYTICS"),
+        ("public", "patients", "first_name", "DIRECT", "fake_first_name", qc(False), "STAGING", "ANALYTICS"),
         ("public", "invoices", "paid_amount", "SENSITIVE", "noise_15", qc(False), "STAGING", "ANALYTICS"),
     ],
     "analytics": [
